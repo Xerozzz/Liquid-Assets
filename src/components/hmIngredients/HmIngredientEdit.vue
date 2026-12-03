@@ -24,6 +24,7 @@ export default {
   data() {
     return {
       isLoading: true,
+      submitting: false,
       hmIngredient: {},
       ingredients: [],
       hmIngredientComponents: [],
@@ -147,6 +148,7 @@ export default {
         }
 
         if (valid) {
+          this.submitting = true
           let totalCost = this.calculateTotalCost(this.hmIngredientComponents, values.yield)
 
           let imageValue = this.initialValues.image
@@ -190,6 +192,8 @@ export default {
           summary: 'Error',
           severity: 'error',
         })
+      } finally {
+        this.submitting = false
       }
     },
   },
@@ -306,8 +310,19 @@ export default {
       </div>
 
       <div class="flex justify-center gap-4 mt-8">
-        <Button label="Cancel" severity="secondary" @click="$router.push('/hm')" />
-        <Button type="submit" label="Save Changes" class="w-48" />
+        <Button
+          label="Cancel"
+          severity="secondary"
+          :disabled="submitting"
+          @click="$router.push('/hm')"
+        />
+        <Button
+          type="submit"
+          :label="submitting ? 'Saving…' : 'Save Changes'"
+          class="w-48"
+          :loading="submitting"
+          :disabled="submitting"
+        />
       </div>
     </Form>
   </div>

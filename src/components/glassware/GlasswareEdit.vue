@@ -11,6 +11,7 @@ export default {
   data() {
     return {
       glassId: null,
+      submitting: false,
       formValues: {
         brand: '',
         model: '',
@@ -68,6 +69,7 @@ export default {
     },
     async onFormSubmit({ valid, values }) {
       if (valid) {
+        this.submitting = true
         try {
           await updateGlassware(
             values.brand,
@@ -81,6 +83,8 @@ export default {
         } catch (error) {
           console.error(error)
           this.notification.notify({ message: 'Error updating', severity: 'error' })
+        } finally {
+          this.submitting = false
         }
       }
     },
@@ -140,8 +144,18 @@ export default {
       </div>
 
       <div class="flex justify-center gap-4 mt-8">
-        <Button label="Cancel" severity="secondary" @click="$router.push('/glassware')" />
-        <Button type="submit" label="Update Glassware" />
+        <Button
+          label="Cancel"
+          severity="secondary"
+          :disabled="submitting"
+          @click="$router.push('/glassware')"
+        />
+        <Button
+          type="submit"
+          :label="submitting ? 'Saving…' : 'Update Glassware'"
+          :loading="submitting"
+          :disabled="submitting"
+        />
       </div>
     </Form>
   </div>

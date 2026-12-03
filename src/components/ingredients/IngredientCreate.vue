@@ -10,6 +10,7 @@ export default {
   },
   data() {
     return {
+      submitting: false,
       initialValues: {
         name: '',
         unit: '',
@@ -31,6 +32,7 @@ export default {
     async onFormSubmit({ valid, values }) {
       try {
         if (valid) {
+          this.submitting = true
           // Calculate cost per unit
           const costPerUnit = (Number(values.totalcost) / Number(values.totalquantity)).toFixed(4)
 
@@ -49,6 +51,8 @@ export default {
       } catch (error) {
         console.error(error)
         this.notification.notify({ message: 'Error creating ingredient', severity: 'error' })
+      } finally {
+        this.submitting = false
       }
     },
   },
@@ -124,8 +128,19 @@ export default {
       </div>
 
       <div class="flex justify-center gap-4 mt-4">
-        <Button label="Cancel" severity="secondary" @click="$router.push('/ingredient')" />
-        <Button type="submit" label="Save Ingredient" class="w-48" />
+        <Button
+          label="Cancel"
+          severity="secondary"
+          :disabled="submitting"
+          @click="$router.push('/ingredient')"
+        />
+        <Button
+          type="submit"
+          :label="submitting ? 'Saving…' : 'Save Ingredient'"
+          class="w-48"
+          :loading="submitting"
+          :disabled="submitting"
+        />
       </div>
     </Form>
   </div>

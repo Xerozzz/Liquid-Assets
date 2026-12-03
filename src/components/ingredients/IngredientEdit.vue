@@ -11,6 +11,7 @@ export default {
   data() {
     return {
       isLoading: true,
+      submitting: false,
       ingredientId: 0,
       ingredient: null,
       initialValues: {
@@ -63,6 +64,7 @@ export default {
     async onFormSubmit({ valid, values }) {
       try {
         if (valid) {
+          this.submitting = true
           let finalCost = this.ingredient.cost
 
           if (values.totalcost && values.totalquantity) {
@@ -82,6 +84,8 @@ export default {
       } catch (error) {
         console.error(error)
         this.notification.notify({ message: 'Error updating', severity: 'error' })
+      } finally {
+        this.submitting = false
       }
     },
   },
@@ -162,8 +166,19 @@ export default {
       </div>
 
       <div class="flex justify-center gap-4 mt-4">
-        <Button label="Cancel" severity="secondary" @click="$router.push('/ingredient')" />
-        <Button type="submit" label="Save Changes" class="w-48" />
+        <Button
+          label="Cancel"
+          severity="secondary"
+          :disabled="submitting"
+          @click="$router.push('/ingredient')"
+        />
+        <Button
+          type="submit"
+          :label="submitting ? 'Saving…' : 'Save Changes'"
+          class="w-48"
+          :loading="submitting"
+          :disabled="submitting"
+        />
       </div>
     </Form>
   </div>

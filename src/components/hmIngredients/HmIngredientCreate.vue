@@ -17,6 +17,7 @@ export default {
   },
   data() {
     return {
+      submitting: false,
       ingredients: [],
       hmIngredientsComponents: [],
       selectedFileRaw: null,
@@ -90,6 +91,7 @@ export default {
         }
 
         if (valid) {
+          this.submitting = true
           // --- SAVE IMAGE TO STORAGE ---
           let finalImageFilename = ''
           if (this.selectedFileRaw) {
@@ -130,6 +132,8 @@ export default {
           summary: 'Error',
           severity: 'error',
         })
+      } finally {
+        this.submitting = false
       }
     },
   },
@@ -243,8 +247,19 @@ export default {
       </div>
 
       <div class="flex justify-center gap-4 mt-8">
-        <Button label="Cancel" severity="secondary" @click="$router.push('/hm')" />
-        <Button type="submit" label="Create Ingredient" class="w-48" />
+        <Button
+          label="Cancel"
+          severity="secondary"
+          :disabled="submitting"
+          @click="$router.push('/hm')"
+        />
+        <Button
+          type="submit"
+          :label="submitting ? 'Creating…' : 'Create Ingredient'"
+          class="w-48"
+          :loading="submitting"
+          :disabled="submitting"
+        />
       </div>
     </Form>
   </div>

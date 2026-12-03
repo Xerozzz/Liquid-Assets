@@ -10,6 +10,7 @@ export default {
   },
   data() {
     return {
+      submitting: false,
       initialValues: {
         brand: '',
         model: '',
@@ -29,6 +30,7 @@ export default {
     },
     async onFormSubmit({ valid, values }) {
       if (valid) {
+        this.submitting = true
         try {
           await createGlassware(values.brand, values.model, values.volume, values.volume_fill)
 
@@ -43,6 +45,8 @@ export default {
             message: 'Error creating glassware',
             severity: 'error',
           })
+        } finally {
+          this.submitting = false
         }
       }
     },
@@ -95,8 +99,18 @@ export default {
       </div>
 
       <div class="flex justify-center gap-4 mt-8">
-        <Button label="Cancel" severity="secondary" @click="$router.push('/glassware')" />
-        <Button type="submit" label="Save Glassware" />
+        <Button
+          label="Cancel"
+          severity="secondary"
+          :disabled="submitting"
+          @click="$router.push('/glassware')"
+        />
+        <Button
+          type="submit"
+          :label="submitting ? 'Saving…' : 'Save Glassware'"
+          :loading="submitting"
+          :disabled="submitting"
+        />
       </div>
     </Form>
   </div>
