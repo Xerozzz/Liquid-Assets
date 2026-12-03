@@ -36,6 +36,7 @@ router.get(
       unit: r.ingredient.unit,
       name: r.ingredient.name,
       cost: r.ingredient.cost,
+      is_stocked: r.ingredient.isStocked,
       hm_ingredient_component_id: r.id,
       ingredient_id: r.ingredientId,
       quantity: r.quantity,
