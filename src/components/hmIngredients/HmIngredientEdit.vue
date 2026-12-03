@@ -110,6 +110,9 @@ export default {
     handleHmIngredientsComponents(data) {
       this.hmIngredientComponents = data
     },
+    onIngredientCreated(ingredient) {
+      this.ingredients.push(ingredient)
+    },
     onFileSelect(event) {
       const file = event.files[0]
       this.selectedFileRaw = file
@@ -296,7 +299,9 @@ export default {
           title="Components"
           :ingredients="ingredients"
           :selectedIngredients="hmIngredientComponents"
+          allowCreate
           @selectedIngredients="handleHmIngredientsComponents"
+          @ingredient-created="onIngredientCreated"
         />
       </div>
 

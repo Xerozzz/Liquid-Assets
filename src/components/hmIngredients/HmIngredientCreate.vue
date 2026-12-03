@@ -50,6 +50,9 @@ export default {
     handleHmIngredientsComponents(data) {
       this.hmIngredientsComponents = data
     },
+    onIngredientCreated(ingredient) {
+      this.ingredients.push(ingredient)
+    },
 
     // --- UPDATED IMAGE HANDLING ---
     onFileSelect(event) {
@@ -233,7 +236,9 @@ export default {
           title="Components (Raw Ingredients)"
           :ingredients="ingredients"
           :selectedIngredients="hmIngredientsComponents"
+          allowCreate
           @selectedIngredients="handleHmIngredientsComponents"
+          @ingredient-created="onIngredientCreated"
         />
       </div>
 
